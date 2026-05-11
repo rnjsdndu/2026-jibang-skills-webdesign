@@ -1,0 +1,411 @@
+*{margin: 0; padding: 0; box-sizing: border-box; list-style: none; color: inherit; text-decoration: none; }
+
+#app{width: 99vw; overflow: hidden;}
+#app > input{display: none;}
+
+body{font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; color: #333;}
+
+/* .background{background-image: url('../image/background.png'); top: 0; left: 0; width: 100%; height: 100%; position: fixed; object-fit: cover;} */
+
+.container{width: 1520px; margin: 0 auto;}
+
+#recommend, #notice, #program, #calander{margin-top: 100px;}
+
+.ellipis{white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+
+.startPopupBack{display: none; background-color: rgba(0, 0, 0, 0.479); align-items: center; justify-content: center; width: 100vw; height: 100vh; position: fixed; top: 0; left: 0; z-index: 99;}
+
+#startPopup:checked ~ .startPopupBack{display: flex;}
+#startPopup:checked ~ .startPopupBack .startPopup{animation: showPopup 1s ease-in-out;}
+.startPopup{width: 600px; height: 500px; scale: 1; transition: 1s; overflow: hidden; background-color: white; border-radius: 8px;}
+.startPopup img{width: 100%; height: 40%; object-fit: contain; border-bottom: 1px solid rgba(0, 0, 0, 0.103); object-fit: contain;}
+.startPopup h3, .startPopup ul{padding:  20px 30px;}
+.startPopup ul{display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid rgba(128, 128, 128, 0.244);}
+.startPopupFooter{display: flex; padding: 20px; justify-content: space-between; align-items: center; height: 15%;}
+.startPopupFooter .flex{gap: 10px; color: gray;}
+.startPopupFooter .flex input{width: 20px; height: 20px;}
+.startPopup label{cursor: pointer;}
+.startPopupFooter label[for="startPopup"]{padding: 12px 16px; background-color: black; color: white; border-radius: 10px; cursor: pointer; font-weight: bold; transition: .2s;}
+.startPopupFooter label[for="startPopup"]:hover{background-color: var(--main); color: #333;}
+
+@keyframes showPopup{
+  0%{scale: 0;}
+  100%{scale: 1;}
+}
+
+:root{
+  --main: #F7AC02;
+}
+
+.mainText{padding: 50px 0px; display: flex; gap: 10px; flex-direction: column; align-items: center; text-align: center;}
+.mainText p{color: var(--main); font-weight: bold;}
+.mainText h1{font-size: 50px;}
+.mainText .flex{gap: 20px; font-size: 26px; align-items: center;}
+.mainText span{width: 15px; height: 15px; transform: rotate(45deg); background-color:var(--main);}
+
+.gray{color: gray !important;}
+
+.flex{display: flex;}
+.rel{position: relative;}
+.abs{position: absolute;}
+
+.none{display: none;}
+
+header{position: relative; z-index: 99;}
+header .container {display: flex; justify-content: space-between;}
+header .logo{width: 200px; height: 100px; display: block;}
+header nav {display: flex; width: 60%; height: 100px; justify-content: space-between; align-items: center;}
+header nav > ul{display: flex; gap: 15px;}
+header .dropdown {font-size: 18px;}
+header .dropdown label, header .dropdown a{display: block; text-align: center; line-height: 40px; width: 100px; height: 40px;}
+header .dropdown{height: 0;}
+header .dropdown label:hover{cursor: pointer;}
+header .dropdown > li:not(:hover) > input{animation: blink 1s linear;}
+header input{position: absolute; top: 0; opacity: 0;}
+header .dropdown label{position: relative; transition: .2s;}
+
+header .dropdown span{position: absolute; height: 10px; color: #777; transition: .3s; right: -10px; top: 45%; transform: translateY(-50%);}
+header .dropdown .fa-plus{z-index: 1;}
+header .dropdown input:focus ~ label > .fa-minus{z-index: 3;}
+header .dropdown input:focus ~ label > .fa-plus{opacity: 0;}
+
+header .dropdown input:focus ~ label span{color: var(--main); transform: rotate(180deg); }
+header .dropdown label{position: relative;}
+header .dropdown label::after{content: ""; transition: .3s; width: 0%; height: 2px; position: absolute; left: 10px; bottom: 0; background-color: var(--main);}
+header .dropdown > li{position: relative; height: 50px;}
+header .dropdown > li:hover label, header .dropdown > li:hover span{color: var(--main);}
+header .dropdown > li:hover label::after{content: ""; width: 100%; height: 2px; position: absolute; left: 10px; bottom: 0; background-color: var(--main);}
+header .dropdown .sub li{background-color: white;}
+
+header .sub{opacity: 0; z-index: -3; overflow: hidden; transform: translateY(-10px); transition: .3s; border-radius: 5px; box-shadow: 0px 1px 3px rgba(156, 156, 156, 0.384); border: 1px solid rgba(218, 218, 218, 0.548);}
+header .sub li{padding: 10px; transition: .3s;}
+header .sub li:hover{background-color: var(--main); color: white;}
+header input:focus ~ .sub{opacity: 1; z-index: 3; transform: translateY(10px);}
+
+header .util{margin-top: 42px; display: flex; align-items: center;}
+
+header .util > *{padding: 10px; border-radius: 10px; transition: .3s; cursor: pointer;}
+header .util > *:hover{background-color: var(--main); color: white;}
+
+@keyframes blink {
+  0%{display: none;}
+  99.9999999%{display: block;}
+}
+
+
+#loginModal{display: none;}
+#loginModal:checked ~ .loginModal{display: flex;}
+
+.loginModal{position: fixed; display: none; align-items: center; justify-content: center; z-index: 999; width: 100vw; height: 100vh; top: 0; left: 0; background-color: rgba(0, 0, 0, 0.514);}
+.loginModalContent{background-color: white; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; width: 400px; height: 500px; border-radius: 10px;}
+.loginModalContent .loginModal_header{padding: 50px; height: 70px; display: flex; flex-direction: column; justify-content: center;}
+.loginModalContent .loginModal_header label{position: absolute; top: 30px; right: 20px; font-size: 18px; width: 35px; height: 35px; border-radius: 5px; display: flex; justify-content: center; align-items: center; cursor: pointer; background-color: red; color: white;}
+.loginModalContent h1{font-size: 32px;}
+.loginModalContent h2{font-size: 20px;}
+
+.loginModal_header .bar{width: 400px; height: 5px; position: absolute; top: 0px; left: 0; display: flex;}
+.loginModal_header .bar div{width: 25%;}
+
+.loginModal_body{display: flex; flex-direction: column; gap: 40px; padding-top: 20px;}
+.loginModal_body > div{display: flex; flex-direction: column; gap: 10px; width: 320px;}
+.loginModal_body input{height: 40px; border: none; transition: .3s; border-bottom: 1px solid rgba(128, 128, 128, 0.322); outline: none;}
+
+.loginModal button{cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: bold; width: 80%; height: 40px; color: white; background-color: black; padding: 25px; transition: .3s; border: none; margin-top: 100px; border-radius: 10px;}
+.loginModal button:hover{color: black; background-color: var(--main); transform: translateY(3px); border: none;}
+
+.loginModal input:focus {border-color: blue;}
+
+
+#visual{color: #111; width: 100%; height: 800px;}
+
+#visual:hover .slide{animation-play-state: paused;}
+#visual:hover .textSlide ul{animation-play-state: paused;}
+#visual:hover .prograss div{animation-play-state: paused;}
+
+
+#visual .slideBox{width: 100%; height: 100%; overflow: hidden; position: relative;}
+#visual .slideBox > .slide{width: 400%; height: 100%; display: flex;}
+#visual .slideBox > .slide li{width: 100%; height: 100%;}
+#visual .slideBox > .slide img{width: 100%; height: 100%; object-fit: cover;}
+#visual .background{position: absolute; top: 0; left: 0; width: 100%; height: 100%; user-select: none; pointer-events: none;}
+#visual .background img{object-fit: cover; width: 100%; height: 100%;}
+
+
+#visual .textSlide{position: absolute; top: 120px; left: 220px; z-index: 2; width: 600px; height: 323px; overflow: hidden;}
+#visual .textSlide ul{width: 100%; height: 100%; animation: textSlide 10s infinite ease-in-out;}
+#visual .textSlide li{width: 100%; height: 100%; display: flex; flex-direction: column; gap: 20px;}
+#visual .textSlide h1{font-size: 100px; letter-spacing: 2px; font-weight: 100;}
+
+#visual .slide{animation: slide 10s ease-in-out infinite;}
+#visual span{color: #f7ac02;}
+
+@keyframes slide {
+  0%{margin-left: 0;}
+  30%{margin-left: 0;}
+  33%{margin-left: -100%;}
+  63%{margin-left: -100%;}
+  66%{margin-left: -200%;}
+  96%{margin-left: -200%;}
+  99%{margin-left: -300%;}
+  99.999999999%{margin-left: -300%;}
+}
+
+@keyframes textSlide {
+  0%{margin-top: 0;}
+  30%{margin-top: 0;}
+  33%{margin-top: -323px;}
+  63%{margin-top: -323px;}
+  66%{margin-top: -646px;}
+  96%{margin-top: -646px;}
+  99%{margin-top: -969px;}
+  99.999999999%{margin-top: -969px;}
+}
+
+.prograss{display: flex; position: absolute; bottom: 150px; left: 220px; z-index: 2; height: 5px; width: 600px; gap: 10px;}
+.prograss li{width: 100%; height: 100%; background-color: #333;}
+.prograss div{height: 100%; animation: fill 10s ease-in-out infinite; }
+.prograss .fill1{animation-delay: 0;}
+.prograss .fill2{animation-delay: 3.33s;}
+.prograss .fill3{animation-delay: 6.66s;}
+
+@keyframes fill {
+  0%{width: 0%; background-color: #F7AC02;}
+  30%{width: 100%; background-color: #F7AC02;}
+  30.000001%{width: 0%;}
+  100%{width: 0;}
+}
+
+
+#favMenu{position: relative; z-index: 3; width: 100%; background-color: white; box-shadow: 1px 1px 5px rgba(128, 128, 128, 0.089);}
+#favMenu ul{display: flex; justify-content: center; height: 100px;}
+#favMenu li{display: flex; cursor: pointer; gap: 5px; flex: 1; justify-content: center; align-items: center; height: 100px; transition: .3s; position: relative;}
+#favMenu li::after{content: ""; z-index: 7; width: 100%; opacity: 0; height: 100%; cursor: pointer; top: -2px; left: 0; position: absolute; transition: .3s; border-bottom: 2px solid black;}
+#favMenu li:hover::after{opacity: 1;}
+#favMenu li:hover {background-color: rgb(244, 244, 244);}
+.favIcon{ top: 0; font-size: 30px;}
+#favMenu img, #favMenu span{width: 30px; height: 30px;}
+#favMenu .icon1:hover > img:nth-child(1){z-index: 2;}
+
+/* #favMenu .icon2:hover > span{color: green;}
+#favMenu .icon3:hover > span{color: red;} */
+#favMenu .icon4:hover > img:nth-child(1){z-index: 2;}
+#favMenu .icon5:hover > img:nth-child(1){z-index: 2;}
+#favMenu .icon6:hover > img:nth-child(1){z-index: 2;}
+
+
+
+#notice{position: relative;  z-index: 3; padding-bottom: 40px;}
+#notice input{display: none;}
+#notice .container{width: 1320px;}
+#notice .buttons{display: flex; width: 100%; border-bottom: 1px solid #f7ae024a; justify-content: space-between;}
+#notice .buttons span{margin-right: 10px; color: black; position: relative; width: 35px; height: 35px; padding: 5px;}
+#notice .buttons span::after{transition: .3s; content: ""; opacity: 0; width: 100%; height: 100%; transform: translate(-4px, -4px); position: absolute; top: 0; left: 0; border-radius: 1000px; background-color: rgba(0, 0, 0, 0.39);}
+#notice .buttons span:hover::after{opacity: 1;}
+#notice .buttons > div{display: flex; }
+#notice label{cursor: pointer; height: 40px; padding: 0 20px; display: block; font-size: 18px; color: rgb(75, 75, 75); font-weight: 500; }
+#normalCon:checked ~ .noticeCon > .buttons > div > label[for="normalCon"]{color: var(--main); border-bottom: 5px solid var(--main);}
+#eventCon:checked ~ .noticeCon > .buttons > div > label[for="eventCon"]{color: var(--main); border-bottom: 5px solid var(--main);}
+#jobCon:checked ~ .noticeCon > .buttons > div > label[for="jobCon"]{color: var(--main); border-bottom: 5px solid var(--main);}
+
+.normal{display: none;}
+.event{display: none;}
+.job{display: none;}
+
+#normalCon:checked ~ .noticeCon .normal{display: block;}
+#eventCon:checked ~ .noticeCon .event{display: block;}
+#jobCon:checked ~ .noticeCon .job{display: block;}
+
+.noticeList li{ justify-content: space-between; padding: 30px 10px; font-size: 18px; transition: .3s;}
+.noticeList li:hover {padding: 30px 30px; box-shadow: 0px 1px 3px gray; cursor: pointer;}
+.noticeList li > .flex{gap: 10px;}
+
+
+
+#program {width: 100%;}
+#program input{display: none;}
+#program .grid{display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px;}
+#program .programItem{position: relative; display: flex; flex-direction: column; gap: 20px; width: 340px; background-color: #fff; border: 1px solid #eee; padding: 24px 30px; border-radius: 2px; transition: .3s; cursor: pointer;}
+#program .programItem img{width: 170px; border: 1px solid #eee; border-radius: 4px;}
+#program .programItem .programText h2{line-height: 30px;}
+#program .programItem .programText h2.num{font-weight: 900; font-size: 24px;}
+#program .programItem .programText h2.title{color: #F7AC02; font-size: 26px;}
+#program .programItem .programText p{margin-top: 8px; font-size: 12px; width: 80%; color: gray;}
+#program .programItem .flex{padding: 10px; justify-content: center; align-items: end;}
+#program .programItem span{position: absolute; cursor: pointer; transition: .3s; bottom: 20px; right: 20px;}
+#program .cover{width: 100%; height: 0%; top: 0; left: 0; position: absolute; display: flex; align-items: center; justify-content: center; background-color: #1111116b; transition: .3s;}
+#program .cover p{color: #fff; font-size: 18px; word-break: keep-all; font-weight: bold; pointer-events: none;}
+
+#program .programItem:hover .cover{height: 100%;}
+#program .programItem:hover {scale: 1.05;}
+#program .programItem:hover span{transform: translateX(5px);}
+#program .grid:has(> .programItem:hover) > .programItem:not(:hover) {scale: .95;}
+
+.programModalBack{display: none; position: fixed; top: 0; left: 0; backdrop-filter: blur(10px); width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.116); align-items: center; justify-content: center; z-index: 10;}
+.programModalBack img{width: 300px;}
+.programModalBack .programModal{position: relative; display: flex; background-color: white; width: 900px; border-radius: 5px; padding: 10px;}
+.programModalBack .modalImage{border-right: 1px solid #eee; padding: 10px;}
+.programModalBack .modalCon{padding: 10px;}
+.programModalBack label{position: absolute; bottom: 10px; right: 10px; padding: 10px;  cursor: pointer; background-color: rgb(228, 46, 46); color: #eee; font-weight: bold; border-radius: 3px;}
+.programModalBack label:hover{background-color: rgb(206, 22, 22); color: white;}
+.programModalBack .modalCon h1{line-height: 30px; border-bottom: 1px solid #eee; padding: 10px;}
+.programModalBack .modalCon h1 span{color: var(--main);}
+.programModalBack .modalTitle, .programModalBack .modalCon p{padding: 10px;}
+.programModalBack .modalCon p{color: gray;}
+
+
+#program1:checked ~ .programModal1{display: flex;}
+#program2:checked ~ .programModal2{display: flex;}
+#program3:checked ~ .programModal3{display: flex;}
+#program4:checked ~ .programModal4{display: flex;}
+#program5:checked ~ .programModal5{display: flex;}
+#program6:checked ~ .programModal6{display: flex;}
+#program7:checked ~ .programModal7{display: flex;}
+#program8:checked ~ .programModal8{display: flex;}
+
+#calendar .container h1{font-size: 44px; padding: 5px;}
+#calendar .flex{justify-content: space-between; align-items: center; padding: 5px;}
+#calendar select{padding: 10px; width: 150px; border-radius: 10px; background-color: white;}
+
+/* **************기억할 것************************ */
+#calendar table{width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; table-layout: fixed; } 
+/* **************기억할 것************************ */
+#calendar select{font-size: 16px;}
+#calendar table th{height: 50px; background-color: var(--main); color: white; border: 1px solid #eee;}
+#calendar table td{width: 125px; height: 176px; vertical-align: top; padding: 10px; border: 1px solid #eee;}
+#calendar table td div{width: 100%; padding: 5px; padding-left: 10px; margin-top: 5px; border-radius: 5px;font-size: 14px;}
+#calendar table .ellipis{color: white; font-weight: bold;}
+#calendar table td div{background-color: #f7ae0292; transition: .2s;}
+#calendar table td div:hover{background-color: var(--main); cursor: pointer;}
+
+
+
+#recommend input{display: none;}
+#recommend .recommendation{letter-spacing: 1px;}
+#recommend .num{letter-spacing: 1px;}
+#recommend .container{height: 600px; position: relative; overflow: hidden; background-color: white; border: 1px solid rgba(128, 128, 128, 0.452);}
+#recommend .bookSlide{width: 100%; height: 100%; overflow: hidden; position: relative;}
+#recommend .bookSlideCon {display: flex; transition: .3s; align-items: center; width: 700%; height: 100%; gap: 20px;}
+#recommend .container .bookSlide > .bookSlideCon > li{display: flex; width: 100%; padding: 100px;}
+#recommend .container .bookSlide > .bookSlideCon > li > div{margin-left: 100px; display: flex; flex-direction: column; justify-content: space-between;}
+#recommend .bookSlideCon ul{display: flex; gap: 20px;}
+#recommend .bookSlideCon > li > img{width: 300px; height: 70%; border-radius: 5px; box-shadow: 0px 1px 3px gray;}
+#recommend .bookSlideCon ul > li{width: 100px; border-radius: 2px; opacity: .5; overflow: hidden;}
+#recommend .bookSlideCon > li  ul img{width: 100%; height: 100%; object-fit: cover;}
+
+
+#recommend .bookInfo{display: flex; flex-direction: column; gap: 20px;}
+#recommend .bookInfo > .flex{justify-content: space-between; line-height: 30px;}
+#recommend .bookInfo > .flex > .flex{gap: 20px; position: absolute; top: 0; right: 0;}
+#recommend .bookInfo h1{color: var(--main);}
+#recommend .bookDesc{margin-top: 20px; color: gray;}
+#recommend .select{opacity: 1 !important;}
+
+#recommend .bookInfo > div > div:nth-child(1) > p{color: gray; font-weight: bold; font-size: 14px;}
+#recommend .bookInfo > div > div:nth-child(1) > .flex{font-weight: bold; font-size: 24px; align-items: center;}
+#recommend .bookTitle{font-size: 28px;}
+
+#recommend .buttons{position: relative; width: 100%; top: 100px; right: 100px;}
+#recommend .buttons .flex{position: absolute; top: 0; right: 0; gap: 20px;}
+#recommend label{width: 40px; aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 1px solid gray; border-radius: 1000px;}
+
+#recommend label:active{background-color: rgb(217, 217, 217);}
+
+#recommend label{display: none;}
+
+#slideOne:checked ~ .container .buttons .btn1 label{display: flex !important;}
+#slideTwo:checked ~ .container .buttons .btn2 label{display: flex !important;}
+#slideThree:checked ~ .container .buttons .btn3 label{display: flex !important;}
+#slideFour:checked ~ .container .buttons .btn4 label{display: flex !important;}
+#slideFive:checked ~ .container .buttons .btn5 label{display: flex !important;}
+#slideSix:checked ~ .container .buttons .btn6 label{display: flex !important;}
+#slideSeven:checked ~ .container .buttons .btn7 label{display: flex !important;}
+
+
+#slideTwo:checked ~ .container .bookSlide > ul{margin-left: -100%;}
+#slideThree:checked ~ .container .bookSlide > ul{margin-left: -200%;}
+#slideFour:checked ~ .container .bookSlide > ul{margin-left: -300%;}
+#slideFive:checked ~ .container .bookSlide > ul{margin-left: -400%;}
+#slideSix:checked ~ .container .bookSlide > ul{margin-left: -500%;}
+#slideSeven:checked ~ .container .bookSlide > ul{margin-left: -600%;}
+
+
+#slideOne:checked ~ .container .block {animation: blockA .3s linear;}
+#slideTwo:checked ~ .container .block {animation: blockB .3s linear;}
+#slideThree:checked ~ .container .block {animation: blockA .3s linear;}
+#slideFour:checked ~ .container .block {animation: blockB .3s linear;}
+#slideFive:checked ~ .container .block {animation: blockA .3s linear;}
+#slideSix:checked ~ .container .block {animation: blockB .3s linear;}
+#slideSeven:checked ~ .container .block {animation: blockB .3s linear;}
+
+.block{
+  position: absolute;
+  top: -50px;
+  right: 30px;
+  width: 200px;
+  height: 50px;
+  z-index: 99;
+}
+
+@keyframes blockA{
+  0%{
+    top: 100px;
+right: 100px;
+    }
+  99%{
+    top: 100px;
+right: 100px;
+  }
+}
+
+@keyframes blockB{
+  0%{
+    top: 100px;
+right: 100px;
+    }
+  99%{
+    top: 100px;
+right: 100px;
+  }
+}
+
+
+footer{width: 100vw; height: 300px; margin-top: 50px; color: #eee; padding: 50px; position: relative;}
+footer .logo{width: 200px; height: 70px;}
+footer .container{display: flex; flex-direction: column; height: 100%;}
+footer .container .flex{justify-content: space-between; width: 100%; padding: 10px;}
+footer .footerTop{border-bottom: 1px solid #eee;}
+footer .sns{font-size: 18px; display: flex; gap: 20px;}
+footer .sns span{cursor: pointer;}
+footer .container > img{position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(20%); z-index: -1;}
+
+
+main{min-height: 100vh;}
+.banner{position: relative; width: 100%; height: 300px; color: white; letter-spacing: 1px; font-size: 22px;}
+.banner div h1:nth-child(3){color: rgb(81, 81, 255);}
+.banner div{padding: 50px 0; display: flex; gap: 20px; align-items: end; height: 100%;}
+.banner::after{content: ""; position: absolute; width: 100%; height: 100%; top: 0; left: 0; filter: brightness(30%); background-image: url('../../images/images\ \(8\).jpg'); z-index: -1;}
+
+
+#sub .imageZone{position: relative; width: 500px; height: 100px; top: 200px;}
+#sub .imageZone img{width: 100%; height: 300px; object-fit: cover; border: 2px solid white; border-radius: 3px; position: absolute;}
+#sub .imageZone img:nth-child(1){left: 0; top: 50px;}
+#sub .imageZone img:nth-child(2){left: 50px; top: -50px;}
+#sub .imageZone img:nth-child(3){left: 100px; top: 100px;}
+
+#sub .tab{display: flex; justify-content: center;}
+#sub .tab .select{ background-color: var(--main); color: #333; font-weight: bold; cursor: pointer;}
+#sub .content{position: relative;}
+#sub .tab div{padding: 8px 20px; border-radius: 10px; border: 1px solid #eee; cursor: not-allowed;}
+#sub .tab div:not(.select):hover{background-color: rgb(234, 234, 234); color: #444;}
+#sub .textZone{position: absolute; padding: 10px; right: 0px; top: 300px; width: 60%; word-break: keep-all;}
+#sub .main{font-size: 22px; border-bottom: 1px solid #eee; padding: 10px;}
+#sub .textZone p:not(.main){color: gray; padding: 10px;}
+
+#readingRoom .grid{padding: 50px 0; display: grid; gap: 20px; grid-template-columns: repeat(15, 1fr);}
+#readingRoom .seat{position: relative; width: 70px; height: 70px; display: flex; align-items: center; user-select: none; justify-content: center; border-radius: 4px; border: 1px solid #eee; white-space: pre;}
+#readingRoom .seat::after{position: absolute; top: 0; right: 90px; content: attr(data-tooltip); display: none; width: max-content; height: max-content; padding: 3px; background-color: var(--main); color: #333; border:  1px solid var(--main); border-radius: 8px;}
+#readingRoom .seat:hover::after{display: block;}
+#readingRoom .seat:not([data-tooltip]):hover::after{content: none;}
+
+
+#readingRoom .select{background-color: var(--main);}
